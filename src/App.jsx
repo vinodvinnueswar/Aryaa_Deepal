@@ -1,12 +1,20 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Home from './pages/Home'
+import OpenScreen from './components/OpenScreen'
+
 import './App.css'
 
 const App = () => {
+  const [entered, setEntered] = useState(false)
+
   return (
-    <div>
-      <Home/>
-    </div>
+    <>
+      {!entered && (
+        <OpenScreen onEnter={() => setEntered(true)} />
+      )}
+
+      {entered && <Home/>}
+    </>
   )
 }
 
